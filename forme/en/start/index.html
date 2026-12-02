@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f0d">
+  <meta name="description" content="Get FORMe for home workouts, gym strength or Apple Watch set tracking.">
+  <link rel="canonical" href="https://murat1984bjk.github.io/forme/en/start/">
+  <link rel="icon" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../assets/product.css">
+  <title>Find your workout | FORMe</title>
+  <style>
+    .start { width: min(100%, 35rem); margin: auto; padding: clamp(2rem, 8vw, 5rem) 1.4rem 3rem; }
+    .start img { width: 3.5rem; height: 3.5rem; border-radius: .9rem; vertical-align: middle; }
+    .start h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.06; margin: 1.25rem 0 .7rem; }
+    .start p { margin: 0; color: var(--muted); }
+    .workouts { display: grid; gap: .7rem; padding: 0; list-style: none; margin: 1.75rem 0; }
+    .workouts a { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: .95rem 1rem; color: var(--text); background: #171e19; border: 1px solid #37443a;
+      border-radius: .8rem; text-decoration: none; }
+    .workouts a:hover { border-color: var(--lime); }
+    .workouts a strong { display: block; font-size: 1.05rem; }
+    .workouts a small { display: block; color: var(--muted); margin-top: .12rem; }
+    .workouts a > span + span { color: var(--lime); }
+    .back-link { font-size: .9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main class="start">
+  <img src="../../assets/icon.png" width="56" height="56" alt="FORMe">
+  <h1>Find your workout.</h1>
+  <p>Choose a FORMe page on the App Store.</p>
+  <ul class="workouts">
+    <li><a data-workout="home" href="https://apps.apple.com/app/apple-store/id6815143103?pt=128633786&amp;ct=forme_social_home&amp;mt=8&amp;ppid=db1b2037-cad3-4554-8ec2-df35342bc96a">
+      <span><strong>Train at home</strong><small>Start with a free weekly plan.</small></span><span aria-hidden="true">↗</span>
+    </a></li>
+    <li><a data-workout="gym" href="https://apps.apple.com/app/apple-store/id6815143103?pt=128633786&amp;ct=forme_social_gym&amp;mt=8&amp;ppid=3b01625f-9d92-46f8-9479-92b3a8ac746e">
+      <span><strong>Build strength at the gym</strong><small>Plan your week and log your sets.</small></span><span aria-hidden="true">↗</span>
+    </a></li>
+    <li><a data-workout="watch" href="https://apps.apple.com/app/apple-store/id6815143103?pt=128633786&amp;ct=forme_social_watch&amp;mt=8&amp;ppid=0ba8f6b7-357b-4772-b8d6-c080d8aadc06">
+      <span><strong>Track sets on Apple Watch</strong><small>Automatic set detection with FORMe Pro.</small></span><span aria-hidden="true">↗</span>
+    </a></li>
+  </ul>
+  <a class="back-link" href="../">Explore FORMe</a>
+</main>
+<script>
+  const platform = new URLSearchParams(window.location.search).get('src');
+  if (['yt', 'ig', 'tt'].includes(platform)) {
+    for (const link of document.querySelectorAll('a[data-workout]')) {
+      const destination = new URL(link.href);
+      destination.searchParams.set('ct', 'forme_' + platform + '_' + link.dataset.workout);
+      link.href = destination.href;
+    }
+  }
+</script>
+</body>
+</html>
